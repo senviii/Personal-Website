@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saanvi Mahika — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --card: #1a1a26;
+      --border: #2a2a3e;
+      --accent: #7c6af7;
+      --accent2: #e879a0;
+      --accent3: #38bdf8;
+      --text: #e8e8f0;
+      --muted: #8888aa;
+      --grad: linear-gradient(135deg, #7c6af7 0%, #e879a0 100%);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 6%;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      background: var(--grad);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.88rem;
+      font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 7rem 6% 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse 70% 60% at 70% 50%, rgba(124,106,247,0.12) 0%, transparent 70%),
+                  radial-gradient(ellipse 40% 40% at 20% 80%, rgba(232,121,160,0.08) 0%, transparent 60%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 680px; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 1.4rem;
+    }
+    .hero-eyebrow span { width: 28px; height: 1px; background: var(--accent); display: block; }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      line-height: 1.1;
+      margin-bottom: 0.3rem;
+    }
+    h1 em {
+      font-style: italic;
+      background: var(--grad);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-subtitle {
+      font-size: 1.05rem; color: var(--muted); margin: 1.2rem 0 2.2rem;
+      max-width: 520px;
+    }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      padding: 0.75rem 1.8rem; border-radius: 50px;
+      font-weight: 600; font-size: 0.88rem; cursor: pointer;
+      text-decoration: none; transition: all 0.25s; border: none;
+      letter-spacing: 0.02em;
+    }
+    .btn-primary {
+      background: var(--grad); color: #fff;
+      box-shadow: 0 4px 20px rgba(124,106,247,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(124,106,247,0.45); }
+    .btn-ghost {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2.5rem; }
+    .chip {
+      padding: 0.3rem 0.9rem; border-radius: 50px;
+      font-size: 0.78rem; font-weight: 500;
+      background: rgba(124,106,247,0.1); color: var(--accent);
+      border: 1px solid rgba(124,106,247,0.25);
+    }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3rem;
+    }
+    .stat-val {
+      font-size: 1.8rem; font-weight: 700;
+      background: var(--grad);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-lbl { font-size: 0.78rem; color: var(--muted); margin-top: -2px; }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 6%; }
+    .section-tag {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      margin-bottom: 3rem;
+    }
+    .section-title span {
+      background: var(--grad);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--surface); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; font-size: 0.97rem; }
+    .about-text p strong { color: var(--text); }
+    .info-list { list-style: none; margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .info-list li { display: flex; align-items: center; gap: 0.7rem; font-size: 0.9rem; color: var(--muted); }
+    .info-list li .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .info-list li a { color: var(--accent); text-decoration: none; }
+    .about-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 2rem;
+    }
+    .about-card h3 { font-size: 1rem; margin-bottom: 1.2rem; color: var(--text); }
+    .score-row { display: flex; justify-content: space-between; margin-bottom: 1rem; }
+    .score-label { font-size: 0.85rem; color: var(--muted); }
+    .score-bar-wrap { margin-bottom: 1rem; }
+    .score-bar-bg { background: var(--border); border-radius: 4px; height: 5px; overflow: hidden; }
+    .score-bar-fill { height: 100%; border-radius: 4px; background: var(--grad); }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--bg); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+    .skill-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.5rem;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .skill-card-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; margin-bottom: 1rem;
+    }
+    .skill-card h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.8rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .skill-tag {
+      padding: 0.25rem 0.7rem; border-radius: 50px;
+      font-size: 0.75rem; font-weight: 500;
+      background: rgba(255,255,255,0.05); color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--surface); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.8rem; }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 1.8rem;
+      display: flex; flex-direction: column; gap: 1rem;
+      transition: border-color 0.25s, transform 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--grad); opacity: 0; transition: opacity 0.25s;
+    }
+    .project-card:hover { border-color: rgba(124,106,247,0.4); transform: translateY(-5px); }
+    .project-card:hover::before { opacity: 1; }
+    .project-header { display: flex; justify-content: space-between; align-items: flex-start; }
+    .project-badge {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em;
+      padding: 0.25rem 0.7rem; border-radius: 50px; text-transform: uppercase;
+    }
+    .badge-finalist { background: rgba(232,121,160,0.15); color: var(--accent2); border: 1px solid rgba(232,121,160,0.3); }
+    .badge-live { background: rgba(56,189,248,0.12); color: var(--accent3); border: 1px solid rgba(56,189,248,0.25); }
+    .badge-research { background: rgba(124,106,247,0.12); color: var(--accent); border: 1px solid rgba(124,106,247,0.25); }
+    .project-card h3 { font-size: 1.05rem; font-weight: 600; }
+    .project-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.65; flex: 1; }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .stack-tag {
+      padding: 0.22rem 0.65rem; border-radius: 6px;
+      font-size: 0.73rem; font-weight: 500;
+      background: rgba(124,106,247,0.08); color: var(--accent);
+      border: 1px solid rgba(124,106,247,0.2);
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--bg); }
+    .timeline { display: flex; flex-direction: column; gap: 0; position: relative; max-width: 760px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 15px; top: 6px; bottom: 6px;
+      width: 1px; background: var(--border);
+    }
+    .tl-item { display: flex; gap: 2rem; padding-bottom: 2.5rem; }
+    .tl-dot-wrap { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; padding-top: 4px; }
+    .tl-dot {
+      width: 30px; height: 30px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; z-index: 1;
+      background: var(--card); border: 2px solid var(--accent);
+    }
+    .tl-body { padding-top: 4px; }
+    .tl-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.3rem; }
+    .tl-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.2rem; }
+    .tl-org {
+      font-size: 0.85rem;
+      background: var(--grad);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.8rem; font-weight: 500;
+    }
+    .tl-points { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .tl-points li {
+      font-size: 0.875rem; color: var(--muted); padding-left: 1rem; position: relative;
+    }
+    .tl-points li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.75rem; }
+
+    /* ── ACHIEVEMENTS ── */
+    #achievements { background: var(--surface); }
+    .ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.2rem; }
+    .ach-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.3rem 1.4rem;
+      display: flex; align-items: flex-start; gap: 1rem;
+      transition: border-color 0.2s;
+    }
+    .ach-card:hover { border-color: var(--accent); }
+    .ach-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .ach-card h4 { font-size: 0.88rem; font-weight: 600; margin-bottom: 0.2rem; }
+    .ach-card p { font-size: 0.78rem; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--bg);
+      text-align: center;
+    }
+    .contact-inner { max-width: 560px; margin: 0 auto; }
+    .contact-inner p { color: var(--muted); margin-bottom: 2rem; font-size: 0.97rem; }
+    .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.65rem 1.4rem; border-radius: 50px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+      transition: all 0.2s;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 1.5rem 6%; text-align: center;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.8rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 5%; }
+      .nav-links { gap: 1.2rem; }
+      .nav-links a { font-size: 0.78rem; }
+      section { padding: 4rem 5%; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-stats { gap: 1.5rem; }
+      .tl-item { gap: 1.2rem; }
+    }
+
+    @media (max-width: 520px) {
+      .nav-links { display: none; }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Saanvi Mahika</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span></span> Computer Science · SRMIST</div>
+    <h1>Hi, I'm <em>Saanvi</em><br/>Mahika.</h1>
+    <p class="hero-subtitle">
+      Full-stack engineer & ML/NLP developer building intelligent systems — from healthcare AI to agricultural platforms — with a deep interest in Agentic AI and LLM-based workflows.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+    <div class="hero-chips">
+      <span class="chip">Python</span>
+      <span class="chip">React.js</span>
+      <span class="chip">Flask</span>
+      <span class="chip">Azure</span>
+      <span class="chip">NLP / ML</span>
+      <span class="chip">LangChain</span>
+      <span class="chip">Docker</span>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val">8.94</div>
+        <div class="stat-lbl">Current CGPA</div>
+      </div>
+      <div>
+        <div class="stat-val">20+</div>
+        <div class="stat-lbl">Articles Published</div>
+      </div>
+      <div>
+        <div class="stat-val">15K+</div>
+        <div class="stat-lbl">Monthly Readers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag">01 · About</div>
+  <h2 class="section-title">Who I <span>Am</span></h2>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I'm a <strong>3rd-year Computer Science student at SRMIST, Chennai</strong>, passionate about building software that sits at the intersection of machine learning, full-stack engineering, and real-world impact.</p>
+      <p>I've shipped production-grade projects across healthcare AI, fintech security, and agritech — always end-to-end, from architecture decisions and ML pipelines to cloud deployment and clean UI.</p>
+      <p>Currently exploring <strong>Agentic AI and LLM-based workflows</strong>, and actively seeking internship & placement opportunities where I can contribute across the full SDLC.</p>
+      <ul class="info-list">
+        <li><span class="dot"></span> Chennai, India (SRMIST, Kattankulathur)</li>
+        <li><span class="dot"></span> <a href="mailto:sm9511@srmist.edu.in">sm9511@srmist.edu.in</a></li>
+        <li><span class="dot"></span> <a href="https://linkedin.com/in/saanvi-mahika-79366a2aa" target="_blank">linkedin.com/in/saanvi-mahika-79366a2aa</a></li>
+        <li><span class="dot"></span> <a href="https://github.com/senviii" target="_blank">github.com/senviii</a></li>
+        <li><span class="dot"></span> <a href="https://medium.com/@mahikasaanvi" target="_blank">medium.com/@mahikasaanvi</a></li>
+      </ul>
+    </div>
+    <div class="about-card">
+      <h3>Academic Scores</h3>
+      <div class="score-bar-wrap">
+        <div class="score-row"><span class="score-label">Current CGPA</span><span style="font-size:0.85rem;font-weight:600;">8.94 / 10</span></div>
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width:89.4%"></div></div>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="score-row"><span class="score-label">Overall CGPA</span><span style="font-size:0.85rem;font-weight:600;">8.02 / 10</span></div>
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width:80.2%"></div></div>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="score-row"><span class="score-label">12th Grade</span><span style="font-size:0.85rem;font-weight:600;">71.3%</span></div>
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width:71.3%"></div></div>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="score-row"><span class="score-label">10th Grade</span><span style="font-size:0.85rem;font-weight:600;">87.8%</span></div>
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width:87.8%"></div></div>
+      </div>
+      <div style="margin-top:1.5rem; padding-top:1.2rem; border-top:1px solid var(--border);">
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.5rem;">Graduating</div>
+        <div style="font-weight:600;font-size:0.95rem;">May 2027 · B.Tech CSE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag">02 · Skills</div>
+  <h2 class="section-title">Technical <span>Stack</span></h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-card-icon" style="background:rgba(124,106,247,0.1);">🐍</div>
+      <h4>Languages & Systems</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span><span class="skill-tag">C++</span>
+        <span class="skill-tag">Java</span><span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">TypeScript</span><span class="skill-tag">SQL</span>
+        <span class="skill-tag">Bash</span><span class="skill-tag">Linux</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon" style="background:rgba(232,121,160,0.1);">🤖</div>
+      <h4>AI / ML & Data Science</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">PyTorch</span><span class="skill-tag">TensorFlow</span>
+        <span class="skill-tag">scikit-learn</span><span class="skill-tag">XGBoost</span>
+        <span class="skill-tag">NumPy</span><span class="skill-tag">Pandas</span>
+        <span class="skill-tag">Matplotlib</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon" style="background:rgba(56,189,248,0.1);">🧠</div>
+      <h4>Agentic AI & LLMs</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">LangChain</span><span class="skill-tag">AutoGen</span>
+        <span class="skill-tag">LLM Workflows</span><span class="skill-tag">Prompt Engineering</span>
+        <span class="skill-tag">NLP Pipelines</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon" style="background:rgba(124,106,247,0.1);">🌐</div>
+      <h4>Web & Backend</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">React.js</span><span class="skill-tag">Next.js</span>
+        <span class="skill-tag">Node.js</span><span class="skill-tag">Flask</span>
+        <span class="skill-tag">Django</span><span class="skill-tag">Spring Boot</span>
+        <span class="skill-tag">RESTful APIs</span><span class="skill-tag">WebSockets</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon" style="background:rgba(232,121,160,0.1);">☁️</div>
+      <h4>Cloud & DevOps</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Azure</span><span class="skill-tag">AWS</span>
+        <span class="skill-tag">GCP</span><span class="skill-tag">Docker</span>
+        <span class="skill-tag">Kubernetes</span><span class="skill-tag">CI/CD</span>
+        <span class="skill-tag">GitHub Actions</span><span class="skill-tag">Jenkins</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon" style="background:rgba(56,189,248,0.1);">🗄️</div>
+      <h4>Data & Streaming</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Apache Kafka</span><span class="skill-tag">Apache Spark</span>
+        <span class="skill-tag">PostgreSQL</span><span class="skill-tag">MySQL</span>
+        <span class="skill-tag">MongoDB</span><span class="skill-tag">Redis</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-tag">03 · Projects</div>
+  <h2 class="section-title">What I've <span>Built</span></h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span style="font-size:1.6rem;">🏥</span>
+        <span class="project-badge badge-research">IEEE Research</span>
+      </div>
+      <h3>Healthcare NLP Research Paper</h3>
+      <p>Authoring an ML/NLP paper targeting IEEE conference publication. Designed deep learning pipelines covering data preprocessing, feature engineering, and model benchmarking on large-scale clinical text data.</p>
+      <div class="project-stack">
+        <span class="stack-tag">NLP</span><span class="stack-tag">Deep Learning</span>
+        <span class="stack-tag">Python</span><span class="stack-tag">IEEE</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span style="font-size:1.6rem;">🛡️</span>
+        <span class="project-badge badge-finalist">Top 10 Finalist</span>
+      </div>
+      <h3>SafeBuy — Phishing Detection</h3>
+      <p>Built an ML threat detection system with 92% accuracy using XGBoost, modeling URL patterns and SSL signals. Flask backend handles 1,000+ req/min. Includes a Chrome extension for real-time user alerting.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span><span class="stack-tag">XGBoost</span>
+        <span class="stack-tag">Flask</span><span class="stack-tag">Swagger</span>
+        <span class="stack-tag">Chrome Extension</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span style="font-size:1.6rem;">🌾</span>
+        <span class="project-badge badge-live">Imagine Cup 2026</span>
+      </div>
+      <h3>MittiMobil — Agritech Platform</h3>
+      <p>Full-stack agricultural equipment platform on Azure with 99.9% uptime, microservices & Docker. Integrated Azure Computer Vision for equipment verification; optimised MongoDB/MySQL queries by 30%.</p>
+      <div class="project-stack">
+        <span class="stack-tag">React.js</span><span class="stack-tag">Node.js</span>
+        <span class="stack-tag">Azure</span><span class="stack-tag">Docker</span>
+        <span class="stack-tag">MongoDB</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span style="font-size:1.6rem;">💬</span>
+        <span class="project-badge badge-research">Ongoing</span>
+      </div>
+      <h3>Sanjeevani — AI Healthcare Chatbot</h3>
+      <p>NLP-powered chatbot with intent classification, dialogue management, and LangChain-based LLM orchestration. Delivered via Agile sprints with MoSCoW-prioritised backlogs on Microsoft Planner.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span><span class="stack-tag">LangChain</span>
+        <span class="stack-tag">NLP</span><span class="stack-tag">Flask</span>
+        <span class="stack-tag">Agile</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span style="font-size:1.6rem;">🎓</span>
+        <span class="project-badge badge-live">Academic</span>
+      </div>
+      <h3>Placement Management System</h3>
+      <p>Full-stack system streamlining student–recruiter workflows. Built with Node.js and MySQL, handling complete end-to-end data flow and RESTful API design.</p>
+      <div class="project-stack">
+        <span class="stack-tag">JavaScript</span><span class="stack-tag">Node.js</span>
+        <span class="stack-tag">MySQL</span><span class="stack-tag">REST APIs</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-tag">04 · Experience</div>
+  <h2 class="section-title">Where I've <span>Worked</span></h2>
+  <div class="timeline">
+
+    <div class="tl-item reveal">
+      <div class="tl-dot-wrap">
+        <div class="tl-dot">🤖</div>
+      </div>
+      <div class="tl-body">
+        <div class="tl-meta">Apr 2024 – Jun 2024 · Remote</div>
+        <div class="tl-title">AI/ML Virtual Intern</div>
+        <div class="tl-org">All India Council for Technical Education (AICTE)</div>
+        <ul class="tl-points">
+          <li>Built end-to-end ML pipelines across the full SDLC — raw data ingestion, feature engineering, model training, validation, and hyperparameter tuning using Python & scikit-learn on healthcare and finance datasets.</li>
+          <li>Ran PoC experiments on ensemble methods (Random Forest, XGBoost), achieving 90%+ accuracy; debugged pipeline bottlenecks and validated production-readiness.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot-wrap">
+        <div class="tl-dot">✍️</div>
+      </div>
+      <div class="tl-body">
+        <div class="tl-meta">Dec 2023 – Sep 2024 · Remote</div>
+        <div class="tl-title">Technical Content Writer</div>
+        <div class="tl-org">GeeksforGeeks</div>
+        <ul class="tl-points">
+          <li>Authored 20+ technical articles on data structures, algorithms, and web technologies — reaching 15,000+ monthly readers.</li>
+          <li>Improved article engagement by 25% through structured, SEO-optimised documentation and clear technical writing.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-tag">05 · Achievements</div>
+  <h2 class="section-title">Awards & <span>Certifications</span></h2>
+  <div class="ach-grid">
+    <div class="ach-card reveal">
+      <div class="ach-icon">🏆</div>
+      <div><h4>AMUHACKS 4.0</h4><p>Top 10 Finalist — National Hackathon</p></div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-icon">🌍</div>
+      <div><h4>Microsoft Imagine Cup 2026</h4><p>Global Participant — MittiMobil</p></div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-icon">⚡</div>
+      <div><h4>DUHACKS 3.0 & CAD 2.0</h4><p>Hackathon Participant</p></div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-icon">🤖</div>
+      <div><h4>AI/ML Workshop</h4><p>Coding Ninjas Certification</p></div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-icon">🐍</div>
+      <div><h4>Python Programming</h4><p>Scaler Certification</p></div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-icon">💻</div>
+      <div><h4>DSA with C/C++</h4><p>Udemy Certification</p></div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-icon">⛓️</div>
+      <div><h4>Blockchain Fundamentals</h4><p>Genesis, SRMIST</p></div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-icon">📱</div>
+      <div><h4>Flutter Development</h4><p>Techobytes · IIT Madras</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag" style="text-align:center;">06 · Contact</div>
+  <h2 class="section-title" style="text-align:center;">Let's <span>Connect</span></h2>
+  <div class="contact-inner reveal">
+    <p>Open to internship opportunities, research collaborations, and conversations about AI/ML, full-stack engineering, and anything in between. Feel free to reach out!</p>
+    <a href="mailto:sm9511@srmist.edu.in" class="btn btn-primary" style="display:inline-block;">
+      📧 &nbsp;Say Hello
+    </a>
+    <div class="contact-links">
+      <a href="https://linkedin.com/in/saanvi-mahika-79366a2aa" target="_blank" class="contact-link">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/senviii" target="_blank" class="contact-link">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        GitHub
+      </a>
+      <a href="https://medium.com/@mahikasaanvi" target="_blank" class="contact-link">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+        Medium
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built with ♥ by Saanvi Mahika · SRMIST, Chennai · 2026</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
